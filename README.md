@@ -34,10 +34,46 @@ Replace `<repository-url>` with the URL of your GitHub repository.
 Start the monitor with:
 
 ```bash
-node monitor.js
+npm start
 ```
 
 The display updates every second. Press **Ctrl+C** to stop the monitor.
+
+## Running with Docker
+
+### Prerequisites
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+
+### Build the Docker image
+
+Run the following command from the project root directory:
+
+```bash
+docker build -t nodejs-os-monitor:1.0 .
+```
+
+### Run the monitor
+
+```bash
+docker run --rm -it --name os-monitor nodejs-os-monitor:1.0
+```
+
+The monitor displays CPU usage and memory statistics, refreshing every second. Press `Ctrl+C` to stop it. If the terminal does not respond to the interrupt, stop the container from another terminal:
+
+```bash
+docker stop --time 2 os-monitor
+```
+
+### View running containers
+
+```bash
+docker ps
+```
+
+### Notes
+
+This application uses Node.js's operating-system APIs to retrieve CPU and memory statistics. When running inside Docker, the reported statistics may differ from those of the host operating system, depending on the container runtime and resource limits.
 
 ## License
 
