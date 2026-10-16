@@ -2,6 +2,10 @@
 
 A simple command-line system monitor built with Node.js. It displays per-core CPU usage and system memory statistics, refreshing every second.
 
+## Screenshot
+
+![Node.js OS Monitor running in PowerShell](./screenshots/monitor.png)
+
 ## Features
 
 - Shows CPU usage for each logical CPU core
@@ -34,12 +38,6 @@ node monitor.js
 ```
 
 The display updates every second. Press **Ctrl+C** to stop the monitor.
-
-## Screenshot
-
-Save a screenshot of the monitor as `screenshots/monitor.png` in the repository. GitHub will display it here:
-
-![Node.js OS Monitor running in PowerShell](./screenshots/monitor.png)
 
 ## License
 
