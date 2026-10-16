@@ -1,0 +1,15 @@
+{
+  "name": "nodejs-os-monitor",
+  "version": "1.0.0",
+  "description": "CMD based OS Monitoring using Node.js",
+  "license": "ISC",
+  "author": "Rohit",
+  "type": "module",
+  "main": "monitor.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2"
+  }
+}
