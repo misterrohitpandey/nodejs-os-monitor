@@ -1,0 +1,32 @@
+# Use the Kubernetes Deployment resource
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  # Name of this Deployment
+  name: nodejs-os-monitor
+
+spec:
+  # Kubernetes should maintain one running Pod
+  replicas: 1
+
+  # Identify the Pods managed by this Deployment
+  selector:
+    matchLabels:
+      app: nodejs-os-monitor
+
+  # Template used to create each Pod
+  template:
+    metadata:
+      labels:
+        app: nodejs-os-monitor
+
+    spec:
+      containers:
+        - name: monitor
+
+          # Use the Docker image built locally
+          image: nodejs-os-monitor:1.0
+
+          # Use the local image if it is available
+          imagePullPolicy: IfNotPresent
